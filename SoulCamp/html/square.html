@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>交友广场 - SoulCamp</title>
+    <link rel="stylesheet" href="../css/square.css">
+    <link rel="stylesheet" href="../css/base.css">
+</head>
+<body>
+    <!-- 页面主容器 -->
+    <div class="page-container">
+        <!-- 顶部介绍区 -->
+        <div id="intro">
+            <div class="intro-content">
+                <h2>交友广场 · Social Square</h2>
+                <p>在这里，发现与你志同道合的伙伴</p>
+                <p>浏览大家的兴趣，找到那个和你热爱相同事物的TA</p>
+                <p>勇敢地打个招呼，开启一段新的友谊</p>
+            </div>
+        </div>
+        
+        <!-- 筛选栏 -->
+        <div class="filter-bar">
+            <div class="filter-group">
+                <label>兴趣类别：</label>
+                <select id="categoryFilter" onchange="loadInterests()">
+                    <option value="">全部类别</option>
+                    <option value="music">音乐</option>
+                    <option value="reading">阅读</option>
+                    <option value="sport">运动</option>
+                    <option value="photo">摄影</option>
+                    <option value="art">艺术</option>
+                    <option value="game">游戏</option>
+                    <option value="travel">旅行</option>
+                    <option value="food">美食</option>
+                    <option value="other">其他</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>搜索：</label>
+                <input type="text" id="searchInput" placeholder="搜索兴趣、标签或学校..." onkeyup="handleSearch(event)">
+                <button class="btn-search" onclick="loadInterests()">搜索</button>
+            </div>
+        </div>
+        
+        <!-- 兴趣卡片网格 -->
+        <div id="interestsGrid">
+            <div class="loading">正在加载兴趣卡片...</div>
+        </div>
+        
+        <!-- 加载更多 -->
+        <div class="load-more">
+            <button class="btn-more" onclick="loadMore()">加载更多</button>
+        </div>
+    </div>
+    
+    <!-- 左侧导航 -->
+    <div class="box">
+        <a href="home.html">我的主页</a>
+        <a href="mycamp.html">我的营地</a>
+        <a href="square.html" class="active">交友广场</a>
+        <a href="messages.html">留言树屋</a>
+        <a href="../index.html" onclick="logout()">退出登录</a>
+    </div>
+    
+    <!-- 打招呼弹窗 -->
+    <div class="modal hidden" id="greetingModal">
+        <div class="modal-content">
+            <h3>打个招呼</h3>
+            <div class="target-info" id="targetInfo">
+                <img src="" class="target-avatar" id="targetAvatar">
+                <div class="target-detail">
+                    <p class="target-name" id="targetName"></p>
+                    <p class="target-interest" id="targetInterest"></p>
+                </div>
+            </div>
+            <form id="greetingForm">
+                <input type="hidden" id="targetUserId">
+                <div class="input-group">
+                    <label>打招呼消息</label>
+                    <textarea id="greetingMessage" rows="3" placeholder="你好！看到你的兴趣爱好，想认识一下~">你好！看到你的兴趣爱好，想认识一下~</textarea>
+                </div>
+                <div class="modal-buttons">
+                    <button type="button" class="btn-cancel" onclick="closeGreetingModal()">取消</button>
+                    <button type="submit" class="btn-save">发送打招呼</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- 用户详情弹窗 -->
+    <div class="modal hidden" id="userModal">
+        <div class="modal-content large">
+            <button class="btn-close" onclick="closeUserModal()">×</button>
+            <div class="user-detail" id="userDetail">
+                <!-- 动态填充 -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- 提示消息 -->
+    <div class="toast" id="toast"></div>
+    
+    <script src="../js/square.js"></script>
+</body>
+</html>

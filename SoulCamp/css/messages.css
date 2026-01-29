@@ -1,0 +1,636 @@
+/**
+ * SoulCamp - 留言树屋页面样式
+ */
+
+/* 页面主容器 */
+.page-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px 40px 220px;
+}
+
+#intro {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+#intro .intro-content {
+    padding: 30px 40px;
+    background-color: rgba(255,255,255,0.95);
+    border-radius: 18px;
+    font-family: "微软雅黑";
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    color: #333;
+    text-align: center;
+}
+
+#intro .intro-content h2 {
+    color: #ec55b7;
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+#intro .intro-content p {
+    line-height: 1.8;
+    font-size: 16px;
+    color: #666;
+}
+
+/* 主内容区 */
+.main-content {
+    display: flex;
+    gap: 25px;
+    height: calc(100vh - 280px);
+    min-height: 500px;
+}
+
+/* 侧边栏 */
+.sidebar {
+    width: 380px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 标签导航 */
+.tab-nav {
+    display: flex;
+    border-bottom: 1px solid #eee;
+}
+
+.tab-nav a {
+    flex: 1;
+    padding: 15px 10px;
+    text-align: center;
+    color: #666;
+    font-size: 14px;
+    transition: all 0.3s;
+    position: relative;
+}
+
+.tab-nav a:hover {
+    color: #ec55b7;
+}
+
+.tab-nav a.active {
+    color: #ec55b7;
+    font-weight: bold;
+}
+
+.tab-nav a.active::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 20%;
+    width: 60%;
+    height: 3px;
+    background: #ec55b7;
+    border-radius: 2px;
+}
+
+/* 红点提示 */
+.red-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #ff4757;
+    border-radius: 50%;
+    margin-left: 3px;
+    vertical-align: middle;
+}
+
+.red-dot.hidden {
+    display: none;
+}
+
+/* 标签内容 */
+.tab-content {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.tab-content.hidden {
+    display: none;
+}
+
+/* 消息列表 */
+.message-list {
+    padding: 10px;
+}
+
+.message-item {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-bottom: 5px;
+    position: relative;
+}
+
+.message-item:hover {
+    background: rgba(236, 85, 183, 0.05);
+}
+
+.message-item.active {
+    background: rgba(236, 85, 183, 0.1);
+}
+
+.message-item.unread .message-name {
+    font-weight: bold;
+}
+
+.message-item.unread .unread-dot {
+    display: block;
+}
+
+.message-avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 10px;
+    border: 2px solid #eee;
+}
+
+.message-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.message-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 3px;
+}
+
+.message-name {
+    font-size: 14px;
+    color: #333;
+}
+
+.message-time {
+    font-size: 11px;
+    color: #999;
+}
+
+.message-preview {
+    font-size: 12px;
+    color: #666;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.unread-dot {
+    display: none;
+    width: 8px;
+    height: 8px;
+    background: #ec55b7;
+    border-radius: 50%;
+    margin-left: 5px;
+}
+
+/* 删除按钮 */
+.btn-delete-item {
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 71, 87, 0.1);
+    color: #ff4757;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    font-size: 12px;
+    margin-left: 5px;
+}
+
+.btn-delete-item:hover {
+    background: #ff4757;
+    color: white;
+}
+
+/* 好友列表 */
+.friend-list {
+    padding: 10px;
+}
+
+.friend-item {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-bottom: 5px;
+}
+
+.friend-item:hover {
+    background: rgba(236, 85, 183, 0.05);
+}
+
+.friend-item.active {
+    background: rgba(236, 85, 183, 0.1);
+}
+
+.friend-avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 10px;
+    border: 2px solid #ec55b7;
+}
+
+.friend-info {
+    flex: 1;
+}
+
+.friend-name {
+    font-size: 14px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 3px;
+}
+
+.friend-school {
+    font-size: 12px;
+    color: #999;
+}
+
+.friend-action {
+    padding: 6px 12px;
+    background: linear-gradient(135deg, #ec55b7, #ef57a0);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+/* 打招呼筛选 */
+.greeting-filter {
+    display: flex;
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.greeting-filter a {
+    flex: 1;
+    text-align: center;
+    padding: 8px;
+    font-size: 13px;
+    color: #666;
+    border-radius: 15px;
+    transition: all 0.3s;
+}
+
+.greeting-filter a.active {
+    background: rgba(236, 85, 183, 0.1);
+    color: #ec55b7;
+}
+
+/* 打招呼列表 */
+.greeting-list {
+    padding: 10px;
+}
+
+.greeting-item {
+    padding: 12px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    background: rgba(236, 85, 183, 0.03);
+    transition: all 0.3s;
+}
+
+.greeting-item:hover {
+    background: rgba(236, 85, 183, 0.08);
+}
+
+.greeting-item.pending {
+    border-left: 3px solid #ec55b7;
+}
+
+.greeting-item.accepted {
+    border-left: 3px solid #2ecc71;
+}
+
+.greeting-item.rejected {
+    border-left: 3px solid #999;
+    opacity: 0.6;
+}
+
+.greeting-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.greeting-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 10px;
+}
+
+.greeting-user {
+    flex: 1;
+}
+
+.greeting-name {
+    font-size: 14px;
+    font-weight: bold;
+    color: #333;
+}
+
+.greeting-school {
+    font-size: 11px;
+    color: #999;
+}
+
+.greeting-status {
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 10px;
+}
+
+.greeting-status.pending {
+    background: rgba(236, 85, 183, 0.1);
+    color: #ec55b7;
+}
+
+.greeting-status.accepted {
+    background: rgba(46, 204, 113, 0.1);
+    color: #2ecc71;
+}
+
+.greeting-status.rejected {
+    background: rgba(153, 153, 153, 0.1);
+    color: #999;
+}
+
+.greeting-message {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.5;
+    padding: 8px;
+    background: white;
+    border-radius: 8px;
+    margin-bottom: 8px;
+}
+
+.greeting-time {
+    font-size: 11px;
+    color: #999;
+}
+
+.greeting-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.btn-respond {
+    padding: 6px 16px;
+    background: linear-gradient(135deg, #ec55b7, #ef57a0);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+/* 聊天区域 */
+.chat-area {
+    flex: 1;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.chat-placeholder {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #999;
+}
+
+.placeholder-icon {
+    font-size: 60px;
+    margin-bottom: 15px;
+}
+
+/* 聊天窗口 */
+.chat-window {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-header {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.chat-header-avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 12px;
+    border: 2px solid #ec55b7;
+}
+
+.chat-header-info {
+    flex: 1;
+}
+
+.chat-header-name {
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+}
+
+.chat-header-school {
+    font-size: 12px;
+    color: #999;
+}
+
+.chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    background: #f9f9f9;
+}
+
+.message-bubble {
+    display: flex;
+    margin-bottom: 15px;
+}
+
+.message-bubble.sent {
+    justify-content: flex-end;
+}
+
+.message-bubble.received {
+    justify-content: flex-start;
+}
+
+.bubble-content {
+    max-width: 70%;
+    padding: 12px 16px;
+    border-radius: 16px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.message-bubble.sent .bubble-content {
+    background: linear-gradient(135deg, #ec55b7, #ef57a0);
+    color: white;
+    border-bottom-right-radius: 4px;
+}
+
+.message-bubble.received .bubble-content {
+    background: white;
+    color: #333;
+    border-bottom-left-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.bubble-time {
+    font-size: 11px;
+    color: #999;
+    margin-top: 5px;
+    text-align: right;
+}
+
+.message-bubble.sent .bubble-time {
+    color: rgba(255,255,255,0.7);
+}
+
+.chat-input-area {
+    display: flex;
+    padding: 15px 20px;
+    border-top: 1px solid #eee;
+    gap: 10px;
+}
+
+.chat-input {
+    flex: 1;
+    padding: 12px 18px;
+    border: 1px solid #ddd;
+    border-radius: 25px;
+    font-size: 14px;
+    outline: none;
+}
+
+.chat-input:focus {
+    border-color: #ec55b7;
+}
+
+.btn-send {
+    padding: 12px 25px;
+    background: linear-gradient(135deg, #ec55b7, #ef57a0);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-send:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(236, 85, 183, 0.3);
+}
+
+/* 回复打招呼弹窗 */
+.greeting-info {
+    padding: 15px;
+    background: rgba(236, 85, 183, 0.05);
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.greeting-info-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.greeting-info-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin-right: 12px;
+}
+
+.greeting-info-name {
+    font-weight: bold;
+    color: #333;
+}
+
+.greeting-info-message {
+    font-size: 14px;
+    color: #666;
+    padding: 10px;
+    background: white;
+    border-radius: 8px;
+}
+
+.btn-accept {
+    padding: 12px 30px;
+    background: linear-gradient(135deg, #2ecc71, #27ae60);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.btn-reject {
+    padding: 12px 30px;
+    background: #f0f0f0;
+    color: #666;
+    border: none;
+    border-radius: 20px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* 响应式 */
+@media (max-width: 1200px) {
+    .page-container {
+        padding: 20px;
+    }
+    
+    .main-content {
+        flex-direction: column;
+        height: auto;
+    }
+    
+    .sidebar {
+        width: 100%;
+        max-height: 400px;
+    }
+    
+    .chat-area {
+        min-height: 500px;
+    }
+}

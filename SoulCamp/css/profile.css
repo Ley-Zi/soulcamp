@@ -1,0 +1,280 @@
+/**
+ * SoulCamp - 个人中心页面样式
+ */
+
+/* 统一页面容器*/
+.page-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-left: 220px;
+    box-sizing: border-box;
+    min-height: 100vh;
+}
+
+/* 顶部介绍区*/
+#intro {
+    width: 100%;
+    padding: 40px 0 0;
+    margin-left: 0; 
+}
+
+#intro .intro-content {
+    max-width: none; 
+    margin: 0 0 30px;
+    padding: 30px 40px;
+    background-color: rgba(255,255,255,0.9);
+    border-radius: 18px;
+    font-family: "微软雅黑";
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    color: #333;
+    text-align: center;
+}
+
+#intro .intro-content h2 {
+    color: #ec55b7;
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+#intro .intro-content p {
+    line-height: 1.8;
+    font-size: 16px;
+    color: #666;
+}
+
+/* 主容器 */
+.profile-container {
+    width: 100%;
+    max-width: none; 
+    margin: 0;
+    padding: 0 0 40px;
+    margin-left: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* 卡片样式 */
+.profile-card {
+    background: white;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.profile-card h3 {
+    color: #ec55b7;
+    font-size: 20px;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid rgba(236, 85, 183, 0.1);
+}
+
+/* 信息列表 */
+.info-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.info-label {
+    font-size: 13px;
+    color: #999;
+}
+
+.info-value {
+    font-size: 15px;
+    color: #333;
+    padding: 10px 15px;
+    background: #f9f9f9;
+    border-radius: 8px;
+    min-height: 40px;
+}
+
+.info-value.empty {
+    color: #bbb;
+}
+
+/* 编辑按钮 */
+.btn-edit {
+    margin-top: 20px;
+    padding: 12px 30px;
+    background: linear-gradient(135deg, #ec55b7, #ef57a0);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-edit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(236, 85, 183, 0.3);
+}
+
+/* 安全设置 */
+.security-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.security-item:last-child {
+    border-bottom: none;
+}
+
+.security-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.security-label {
+    font-size: 15px;
+    color: #333;
+}
+
+.security-desc {
+    font-size: 13px;
+    color: #999;
+}
+
+.btn-action {
+    padding: 8px 24px;
+    background: white;
+    color: #ec55b7;
+    border: 1px solid #ec55b7;
+    border-radius: 15px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-action:hover {
+    background: #ec55b7;
+    color: white;
+}
+
+/* 统计网格 */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.stat-box {
+    text-align: center;
+    padding: 25px 15px;
+    background: linear-gradient(135deg, rgba(236, 85, 183, 0.05), rgba(239, 87, 160, 0.05));
+    border-radius: 12px;
+    transition: all 0.3s;
+}
+
+.stat-box:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.stat-box .stat-num {
+    display: block;
+    font-size: 32px;
+    font-weight: bold;
+    color: #ec55b7;
+    margin-bottom: 8px;
+}
+
+.stat-box .stat-label {
+    font-size: 14px;
+    color: #666;
+}
+
+/* 头像上传 */
+.avatar-card .avatar-section {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    padding: 20px 0;
+}
+
+.profile-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid rgba(236, 85, 183, 0.3);
+}
+
+.avatar-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.btn-upload {
+    display: inline-block;
+    padding: 12px 30px;
+    background: linear-gradient(135deg, #ec55b7, #ef57a0);
+    color: white;
+    border-radius: 20px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-align: center;
+}
+
+.btn-upload:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(236, 85, 183, 0.3);
+}
+
+.avatar-tip {
+    font-size: 12px;
+    color: #999;
+}
+
+/* 响应式调整 */
+@media (max-width: 1200px) {
+    .page-container {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+    
+    .info-list {
+        grid-template-columns: 1fr;
+    }
+    
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .page-container {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+    
+    #intro .intro-content {
+        padding: 20px;
+    }
+    
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .avatar-card .avatar-section {
+        flex-direction: column;
+        text-align: center;
+    }
+}

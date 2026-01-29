@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人中心 - SoulCamp</title>
+    <link rel="stylesheet" href="../css/profile.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <base target="_blank">
+</head>
+<body>
+    <!-- 统一页面容器 -->
+    <div class="page-container">
+        <!-- 顶部介绍区 -->
+        <div id="intro">
+            <div class="intro-content">
+                <h2>个人中心 · Profile</h2>
+                <p>管理你的账号信息和隐私设置</p>
+            </div>
+        </div>
+        
+        <!-- 主内容区 -->
+        <div class="profile-container">
+            <!-- 头像卡片 -->
+            <div class="profile-card avatar-card">
+                <h3>我的头像</h3>
+                <div class="avatar-section">
+                    <img src="../img/default_avatar.png" class="profile-avatar" id="profileAvatar" alt="头像">
+                    <div class="avatar-actions">
+                        <label class="btn-upload" for="avatarInput">
+                            选择图片
+                        </label>
+                        <input type="file" id="avatarInput" accept="image/*" style="display:none" onchange="uploadAvatar()">
+                        <p class="avatar-tip">支持 JPG、PNG 格式，最大 2MB</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 基本信息卡片 -->
+            <div class="profile-card">
+                <h3>基本信息</h3>
+                <div class="info-list" id="basicInfo">
+                    <div class="loading">加载中...</div>
+                </div>
+                <button class="btn-edit" onclick="editProfile()">编辑资料</button>
+            </div>
+            
+            <!-- 账号安全 -->
+            <div class="profile-card">
+                <h3>账号安全</h3>
+                <div class="security-item">
+                    <div class="security-info">
+                        <span class="security-label">修改密码</span>
+                        <span class="security-desc">定期修改密码可以保护账号安全</span>
+                    </div>
+                    <button class="btn-action" onclick="showPasswordModal()">修改</button>
+                </div>
+            </div>
+            
+            <!-- 我的统计 -->
+            <div class="profile-card">
+                <h3>我的统计</h3>
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <span class="stat-num" id="statInterests">0</span>
+                        <span class="stat-label">兴趣</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-num" id="statGreetings">0</span>
+                        <span class="stat-label">打招呼</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-num" id="statFriends">0</span>
+                        <span class="stat-label">好友</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-num" id="statMessages">0</span>
+                        <span class="stat-label">消息</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 左侧导航-->
+    <div class="box">
+        <a href="home.html">我的主页</a>
+        <a href="mycamp.html">我的营地</a>
+        <a href="square.html">交友广场</a>
+        <a href="messages.html">留言树屋</a>
+        <a href="../index.html" onclick="logout()">退出登录</a>
+    </div>
+    
+    <!-- 弹窗内容 -->
+    <!-- 编辑资料弹窗 -->
+    <div class="modal hidden" id="editModal">
+        <div class="modal-content">
+            <h3>编辑个人资料</h3>
+            <form id="profileForm">
+                <div class="input-group">
+                    <label>昵称</label>
+                    <input type="text" id="editNickname">
+                </div>
+                <div class="input-group">
+                    <label>学校</label>
+                    <input type="text" id="editSchool">
+                </div>
+                <div class="input-group">
+                    <label>学院</label>
+                    <input type="text" id="editCollege">
+                </div>
+                <div class="input-group">
+                    <label>专业</label>
+                    <input type="text" id="editMajor">
+                </div>
+                <div class="input-group">
+                    <label>年级</label>
+                    <input type="text" id="editGrade" placeholder="如：大一、大二">
+                </div>
+                <div class="input-group">
+                    <label>个人简介</label>
+                    <textarea id="editBio" rows="4"></textarea>
+                </div>
+                <div class="modal-buttons">
+                    <button type="button" class="btn-cancel" onclick="closeModal()">取消</button>
+                    <button type="submit" class="btn-save">保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- 修改密码弹窗 -->
+    <div class="modal hidden" id="passwordModal">
+        <div class="modal-content">
+            <h3>修改密码</h3>
+            <form id="passwordForm">
+                <div class="input-group">
+                    <label>当前密码</label>
+                    <input type="password" id="currentPassword" required>
+                </div>
+                <div class="input-group">
+                    <label>新密码</label>
+                    <input type="password" id="newPassword" required>
+                </div>
+                <div class="input-group">
+                    <label>确认新密码</label>
+                    <input type="password" id="confirmPassword" required>
+                </div>
+                <div class="modal-buttons">
+                    <button type="button" class="btn-cancel" onclick="closePasswordModal()">取消</button>
+                    <button type="submit" class="btn-save">确认修改</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- 提示消息 -->
+    <div class="toast" id="toast"></div>
+    
+    <script src="../js/profile.js"></script>
+</body>
+</html>

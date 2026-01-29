@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>留言树屋 - SoulCamp</title>
+    <link rel="stylesheet" href="../css/messages.css">
+    <link rel="stylesheet" href="../css/base.css">
+</head>
+<body>
+    <!-- 页面主容器 -->
+    <div class="page-container">
+        <!-- 顶部介绍区 -->
+        <div id="intro">
+            <div class="intro-content">
+                <h2>留言树屋 · Message Treehouse</h2>
+                <p>在这里，与朋友们畅所欲言</p>
+                <p>每一条留言，都是心灵与心灵的对话</p>
+            </div>
+        </div>
+        
+        <!-- 主内容区 -->
+        <div class="main-content">
+            <!-- 左侧：消息列表/打招呼 -->
+            <div class="sidebar">
+                <!-- 标签切换 -->
+                <div class="tab-nav">
+                    <a href="#" class="active" onclick="switchTab('messages', this)">
+                        私信消息
+                        <span class="red-dot hidden" id="msgDot"></span>
+                    </a>
+                    <a href="#" onclick="switchTab('friends', this)">好友列表</a>
+                    <a href="#" onclick="switchTab('greetings', this)">
+                        打招呼
+                        <span class="red-dot hidden" id="greetingDot"></span>
+                    </a>
+                </div>
+                
+                <!-- 消息列表 -->
+                <div class="tab-content" id="messagesTab">
+                    <div class="message-list" id="messageList">
+                        <div class="loading">加载中...</div>
+                    </div>
+                </div>
+                
+                <!-- 好友列表 -->
+                <div class="tab-content hidden" id="friendsTab">
+                    <div class="friend-list" id="friendList">
+                        <div class="loading">加载中...</div>
+                    </div>
+                </div>
+                
+                <!-- 打招呼列表 -->
+                <div class="tab-content hidden" id="greetingsTab">
+                    <div class="greeting-filter">
+                        <a href="#" class="active" onclick="filterGreetings('received', this)">收到的</a>
+                        <a href="#" onclick="filterGreetings('sent', this)">发出的</a>
+                    </div>
+                    <div class="greeting-list" id="greetingList">
+                        <div class="loading">加载中...</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 右侧：聊天窗口 -->
+            <div class="chat-area" id="chatArea">
+                <div class="chat-placeholder">
+                    <div class="placeholder-icon">💬</div>
+                    <p>选择左侧对话，开始交流</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 左侧导航 -->
+    <div class="box">
+        <a href="home.html">我的主页</a>
+        <a href="mycamp.html">我的营地</a>
+        <a href="square.html">交友广场</a>
+        <a href="messages.html" class="active">留言树屋</a>
+        <a href="../index.html" onclick="logout()">退出登录</a>
+    </div>
+    
+    <!-- 回复打招呼弹窗 -->
+    <div class="modal hidden" id="replyModal">
+        <div class="modal-content">
+            <h3>回应打招呼</h3>
+            <div class="greeting-info" id="greetingInfo">
+                <!-- 动态填充 -->
+            </div>
+            <div class="modal-buttons">
+                <button type="button" class="btn-reject" onclick="respondGreeting('rejected')">拒绝</button>
+                <button type="button" class="btn-accept" onclick="respondGreeting('accepted')">接受并成为好友</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 删除确认弹窗 -->
+    <div class="modal hidden" id="deleteModal">
+        <div class="modal-content small">
+            <h3>确认删除</h3>
+            <p id="deleteMessage">确定要删除吗？此操作不可恢复。</p>
+            <div class="modal-buttons">
+                <button type="button" class="btn-cancel" onclick="closeDeleteModal()">取消</button>
+                <button type="button" class="btn-delete" onclick="confirmDelete()">删除</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 提示消息 -->
+    <div class="toast" id="toast"></div>
+    
+    <script src="../js/messages.js"></script>
+</body>
+</html>

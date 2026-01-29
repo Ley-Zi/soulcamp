@@ -1,0 +1,244 @@
+/**
+ * SoulCamp - 我的营地页面样式
+ */
+
+/* 页面主容器 */
+.page-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 20px 40px 220px;
+}
+
+#intro {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+#intro .intro-content {
+    padding: 30px 40px;
+    background-color: rgba(255,255,255,0.95);
+    border-radius: 18px;
+    font-family: "微软雅黑";
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    color: #333;
+    text-align: center;
+}
+
+#intro .intro-content h2 {
+    color: #ec55b7;
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+#intro .intro-content p {
+    line-height: 1.8;
+    font-size: 16px;
+    color: #666;
+}
+
+/* 分类导航 */
+#nav {
+    text-align: center;
+    margin: 20px 0 30px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+#nav a {
+    display: inline-block;
+    padding: 10px 24px;
+    background-color: white;
+    border-radius: 20px;
+    color: #666;
+    font-size: 14px;
+    transition: all 0.3s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+#nav a:hover,
+#nav a.active {
+    background-color: #ec55b7;
+    color: white;
+}
+
+/* 添加按钮区域 */
+.add-section {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.btn-add {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 30px;
+    background: linear-gradient(135deg, #ec55b7, #ef57a0);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 5px 15px rgba(236, 85, 183, 0.3);
+}
+
+.btn-add:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(236, 85, 183, 0.4);
+}
+
+.btn-add span {
+    font-size: 20px;
+}
+
+/* 兴趣列表容器 */
+#interestsContainer {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+/* 兴趣卡片 */
+.interest-card {
+    background: white;
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    transition: all 0.3s;
+    position: relative;
+}
+
+.interest-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+}
+
+.interest-card.private {
+    opacity: 0.7;
+}
+
+.interest-card.private::after {
+    content: "私密";
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: #999;
+    color: white;
+    padding: 3px 10px;
+    border-radius: 10px;
+    font-size: 12px;
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.category-badge {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 15px;
+    color: white;
+    font-size: 12px;
+    margin-right: 10px;
+}
+
+.card-title {
+    font-size: 18px;
+    color: #333;
+    font-weight: bold;
+}
+
+.card-desc {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.7;
+    margin-bottom: 15px;
+    min-height: 50px;
+}
+
+.card-tags {
+    margin-bottom: 15px;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+}
+
+.card-time {
+    font-size: 12px;
+    color: #999;
+}
+
+.card-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-icon {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    font-size: 14px;
+}
+
+.btn-edit-card {
+    background: rgba(236, 85, 183, 0.1);
+    color: #ec55b7;
+}
+
+.btn-edit-card:hover {
+    background: #ec55b7;
+    color: white;
+}
+
+.btn-delete-card {
+    background: rgba(255, 71, 87, 0.1);
+    color: #ff4757;
+}
+
+.btn-delete-card:hover {
+    background: #ff4757;
+    color: white;
+}
+
+/* 空状态 */
+.empty-state {
+    grid-column: 1 / -1;
+}
+
+/* 弹窗样式优化 */
+#interestModal .modal-content {
+    max-height: 85vh;
+    overflow-y: auto;
+}
+
+/* 响应式 */
+@media (max-width: 1200px) {
+    .page-container {
+        padding: 20px;
+    }
+    
+    #interestsContainer {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    #interestsContainer {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的营地 - SoulCamp</title>
+    <link rel="stylesheet" href="../css/mycamp.css">
+    <link rel="stylesheet" href="../css/base.css">
+</head>
+<body>
+    <!-- 页面主容器 -->
+    <div class="page-container">
+        <!-- 顶部介绍区 -->
+        <div id="intro">
+            <div class="intro-content">
+                <h2>我的营地 · My Camp</h2>
+                <p>这里是属于你的兴趣天地</p>
+                <p>记录你热爱的事物，分享你的 passion</p>
+                <p>让志同道合的人找到你</p>
+            </div>
+        </div>
+        
+        <!-- 分类导航 -->
+        <div id="nav">
+            <a href="#" onclick="filterCategory('all')" class="active">全部</a>
+            <a href="#" onclick="filterCategory('music')">音乐</a>
+            <a href="#" onclick="filterCategory('reading')">阅读</a>
+            <a href="#" onclick="filterCategory('sport')">运动</a>
+            <a href="#" onclick="filterCategory('photo')">摄影</a>
+            <a href="#" onclick="filterCategory('art')">艺术</a>
+            <a href="#" onclick="filterCategory('game')">游戏</a>
+            <a href="#" onclick="filterCategory('travel')">旅行</a>
+            <a href="#" onclick="filterCategory('food')">美食</a>
+            <a href="#" onclick="filterCategory('other')">其他</a>
+        </div>
+        
+        <!-- 添加兴趣按钮 -->
+        <div class="add-section">
+            <button class="btn-add" onclick="showAddModal()">
+                <span>+</span> 添加新兴趣
+            </button>
+        </div>
+        
+        <!-- 兴趣列表 -->
+        <div id="interestsContainer">
+            <div class="loading">正在加载你的兴趣...</div>
+        </div>
+        
+        <!-- 空状态提示 -->
+        <div class="empty-state hidden" id="emptyState">
+            <div class="empty-icon">🏕️</div>
+            <h3>你的营地还是空的</h3>
+            <p>点击上方按钮，添加你的第一个兴趣吧</p>
+        </div>
+    </div>
+    
+    <!-- 左侧导航 -->
+    <div class="box">
+        <a href="home.html">我的主页</a>
+        <a href="mycamp.html" class="active">我的营地</a>
+        <a href="square.html">交友广场</a>
+        <a href="messages.html">留言树屋</a>
+        <a href="../index.html" onclick="logout()">退出登录</a>
+    </div>
+    
+    <!-- 添加/编辑兴趣弹窗 -->
+    <div class="modal hidden" id="interestModal">
+        <div class="modal-content">
+            <h3 id="modalTitle">添加兴趣</h3>
+            <form id="interestForm">
+                <input type="hidden" id="interestId">
+                <div class="input-group">
+                    <label>兴趣类别 *</label>
+                    <select id="interestCategory" required>
+                        <option value="">请选择类别</option>
+                        <option value="music">音乐</option>
+                        <option value="reading">阅读</option>
+                        <option value="sport">运动</option>
+                        <option value="photo">摄影</option>
+                        <option value="art">艺术</option>
+                        <option value="game">游戏</option>
+                        <option value="travel">旅行</option>
+                        <option value="food">美食</option>
+                        <option value="other">其他</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>兴趣标题 *</label>
+                    <input type="text" id="interestTitle" placeholder="如：吉他弹唱、篮球、摄影" required>
+                </div>
+                <div class="input-group">
+                    <label>详细描述</label>
+                    <textarea id="interestDesc" rows="4" placeholder="描述一下你的这个兴趣，比如喜欢的风格、水平、想找什么样的伙伴..."></textarea>
+                </div>
+                <div class="input-group">
+                    <label>标签（用逗号分隔）</label>
+                    <input type="text" id="interestTags" placeholder="如：流行，摇滚，吉他">
+                </div>
+                <div class="input-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="interestPublic" checked>
+                        <span>公开此兴趣（其他人可以在交友广场看到）</span>
+                    </label>
+                </div>
+                <div class="modal-buttons">
+                    <button type="button" class="btn-cancel" onclick="closeModal()">取消</button>
+                    <button type="submit" class="btn-save">保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- 删除确认弹窗 -->
+    <div class="modal hidden" id="deleteModal">
+        <div class="modal-content small">
+            <h3>确认删除</h3>
+            <p>确定要删除这个兴趣吗？此操作不可恢复。</p>
+            <div class="modal-buttons">
+                <button type="button" class="btn-cancel" onclick="closeDeleteModal()">取消</button>
+                <button type="button" class="btn-delete" onclick="confirmDelete()">删除</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 提示消息 -->
+    <div class="toast" id="toast"></div>
+    
+    <script src="../js/mycamp.js"></script>
+</body>
+</html>

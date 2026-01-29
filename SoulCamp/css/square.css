@@ -1,0 +1,364 @@
+/**
+ * SoulCamp - 交友广场页面样式
+ */
+
+/* 页面主容器 */
+.page-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px 40px 220px;
+}
+
+#intro {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+#intro .intro-content {
+    padding: 30px 40px;
+    background-color: rgba(255,255,255,0.95);
+    border-radius: 18px;
+    font-family: "微软雅黑";
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    color: #333;
+    text-align: center;
+}
+
+#intro .intro-content h2 {
+    color: #ec55b7;
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+#intro .intro-content p {
+    line-height: 1.8;
+    font-size: 16px;
+    color: #666;
+}
+
+/* 筛选栏 */
+.filter-bar {
+    margin: 0 0 30px;
+    padding: 20px 30px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    align-items: center;
+}
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.filter-group label {
+    font-size: 14px;
+    color: #666;
+}
+
+.filter-group select,
+.filter-group input {
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-size: 14px;
+    min-width: 150px;
+}
+
+.filter-group input {
+    min-width: 200px;
+}
+
+.btn-search {
+    padding: 10px 24px;
+    background: linear-gradient(135deg, #ec55b7, #ef57a0);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-search:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(236, 85, 183, 0.3);
+}
+
+/* 兴趣卡片网格 - 横向布局 */
+#interestsGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+/* 广场兴趣卡片 */
+.square-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    transition: all 0.3s;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.square-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+}
+
+.card-user {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    background: linear-gradient(135deg, rgba(236, 85, 183, 0.05), rgba(239, 87, 160, 0.05));
+    cursor: pointer;
+}
+
+.card-user:hover {
+    background: linear-gradient(135deg, rgba(236, 85, 183, 0.1), rgba(239, 87, 160, 0.1));
+}
+
+.user-avatar-small {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 12px;
+    border: 2px solid #ec55b7;
+}
+
+.user-info {
+    flex: 1;
+}
+
+.user-name {
+    font-size: 15px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 3px;
+}
+
+.user-school {
+    font-size: 12px;
+    color: #999;
+}
+
+.card-body {
+    padding: 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-category {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 12px;
+    color: white;
+    font-size: 11px;
+    margin-bottom: 12px;
+}
+
+.card-title {
+    font-size: 17px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.card-desc {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.7;
+    margin-bottom: 15px;
+    flex: 1;
+}
+
+.card-tags {
+    margin-bottom: 15px;
+}
+
+.card-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-greet {
+    flex: 1;
+    padding: 10px;
+    background: linear-gradient(135deg, #ec55b7, #ef57a0);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-greet:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(236, 85, 183, 0.3);
+}
+
+.btn-view {
+    padding: 10px 20px;
+    background: #f0f0f0;
+    color: #666;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-view:hover {
+    background: #e0e0e0;
+}
+
+/* 加载更多 */
+.load-more {
+    text-align: center;
+    padding: 40px;
+}
+
+.btn-more {
+    padding: 14px 40px;
+    background: white;
+    color: #ec55b7;
+    border: 2px solid #ec55b7;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-more:hover {
+    background: #ec55b7;
+    color: white;
+}
+
+/* 打招呼弹窗 */
+.target-info {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    background: rgba(236, 85, 183, 0.05);
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.target-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 15px;
+    border: 2px solid #ec55b7;
+}
+
+.target-name {
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.target-interest {
+    font-size: 13px;
+    color: #666;
+}
+
+/* 用户详情弹窗 */
+.user-detail {
+    padding: 20px;
+}
+
+.user-detail-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.user-detail-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 20px;
+    border: 3px solid #ec55b7;
+}
+
+.user-detail-info h4 {
+    font-size: 22px;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.user-detail-info p {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.6;
+}
+
+.user-detail-bio {
+    background: rgba(236, 85, 183, 0.05);
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.user-detail-bio h5 {
+    color: #ec55b7;
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.user-detail-bio p {
+    color: #666;
+    line-height: 1.7;
+}
+
+.user-interests h5 {
+    color: #333;
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+.user-interests-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.user-interest-item {
+    padding: 10px 18px;
+    background: white;
+    border: 1px solid #eee;
+    border-radius: 20px;
+    font-size: 14px;
+    color: #666;
+}
+
+/* 响应式 */
+@media (max-width: 1200px) {
+    .page-container {
+        padding: 20px;
+    }
+    
+    #interestsGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    #interestsGrid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的主页 - SoulCamp</title>
+    <link rel="stylesheet" href="../css/home.css">
+    <link rel="stylesheet" href="../css/base.css">
+</head>
+<body>
+    <!-- 背景图片 -->
+    <div id="main-body">
+        <img src="../img/zz-nk.jpg" class="background-img" alt="背景图">
+        
+        <div class="my-content">
+            <!-- 用户信息卡片 -->
+            <div class="user-card">
+                <div class="avatar-section">
+                    <img src="../img/default_avatar.png" class="user-avatar" id="userAvatar" alt="头像">
+                    <h2 id="userNickname">加载中...</h2>
+                    <p class="user-school" id="userSchool"></p>
+                    <p class="user-college" id="userCollege"></p>
+                </div>
+                <div class="user-bio" id="userBio">
+                    <p>还没有填写个人简介...</p>
+                </div>
+                <div class="user-stats">
+                    <div class="stat-item">
+                        <span class="stat-num" id="interestCount">0</span>
+                        <span class="stat-label">兴趣</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-num" id="friendCount">0</span>
+                        <span class="stat-label">好友</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-num" id="messageCount">0</span>
+                        <span class="stat-label">消息</span>
+                    </div>
+                </div>
+                <button class="btn-edit" onclick="editProfile()">编辑资料</button>
+            </div>
+            
+             <!-- 欢迎语 -->
+            <div class="my-information">
+                <h2>欢迎来到你的心灵营地</h2>
+                <p>在这里，你可以记录和分享自己的兴趣爱好</p>
+                <p>也可以在交友广场发现志同道合的伙伴</p>
+                <p>比起冰冷的代码，我更喜欢赋予它一点温度</p>
+                <p>也希望在喧嚣中找到属于自己的安静角落</p>
+                <p>希望你可以在这里找到属于自己的片刻安宁与共鸣</p>
+                <p>点击下方图标，探索 SoulCamp 的世界</p>
+            </div>
+            
+            <!-- 功能入口（贝壳图标） -->
+            <a href="mycamp.html" class="feature-icon camp" title="我的营地">
+                <img src="../img/camp.png" alt="我的营地">
+                <!-- <span class="icon-label">我的营地</span> -->
+            </a>
+            <a href="square.html" class="feature-icon square" title="交友广场">
+                <img src="../img/square.png" alt="交友广场">
+                <!-- <span class="icon-label">交友广场</span> -->
+            </a>
+            <a href="messages.html" class="feature-icon message" title="留言树屋">
+                <img src="../img/message.png" alt="留言树屋">
+                <!-- <span class="icon-label">留言树屋</span> -->
+            </a>
+            <a href="profile.html" class="feature-icon profile" title="个人中心">
+                <img src="../img/profile.png" alt="个人中心">
+                <!-- <span class="icon-label">个人中心</span> -->
+            </a>
+        </div>
+    </div>
+    
+    <!-- 左侧导航 -->
+    <div class="box">
+        <a href="home.html" class="active">我的主页</a>
+        <a href="mycamp.html">我的营地</a>
+        <a href="square.html">交友广场</a>
+        <a href="messages.html">留言树屋</a>
+        <a href="../index.html" onclick="logout()">退出登录</a>
+    </div>
+    
+    <!-- 编辑资料弹窗 -->
+    <div class="modal hidden" id="editModal">
+        <div class="modal-content">
+            <h3>编辑个人资料</h3>
+            <form id="profileForm">
+                <div class="input-group">
+                    <label>昵称</label>
+                    <input type="text" id="editNickname">
+                </div>
+                <div class="input-group">
+                    <label>学校</label>
+                    <input type="text" id="editSchool">
+                </div>
+                <div class="input-group">
+                    <label>学院</label>
+                    <input type="text" id="editCollege">
+                </div>
+                <div class="input-group">
+                    <label>专业</label>
+                    <input type="text" id="editMajor">
+                </div>
+                <div class="input-group">
+                    <label>年级</label>
+                    <input type="text" id="editGrade" placeholder="如：大一、大二">
+                </div>
+                <div class="input-group">
+                    <label>个人简介</label>
+                    <textarea id="editBio" rows="3"></textarea>
+                </div>
+                <div class="modal-buttons">
+                    <button type="button" class="btn-cancel" onclick="closeModal()">取消</button>
+                    <button type="submit" class="btn-save">保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- 提示消息 -->
+    <div class="toast" id="toast"></div>
+    
+    <script src="../js/home.js"></script>
+</body>
+</html>
